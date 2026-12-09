@@ -1,0 +1,92 @@
+# Step 3 labeling rules, matched to the real avall.mdb values (ntsb_inspect.txt).
+# Edit THIS file, not the Python. Patterns are case-insensitive regex.
+
+cohort:                      # a filter is skipped (with a warning) if its column is missing
+  years: [2008, 2025]
+  ev_type: ["ACC"]           # accidents only, not incidents
+  ev_country: ["USA"]
+  far_part: ["091"]          # Part 91
+  acft_category: ["AIR"]     # airplanes
+  eng_type: ["REC"]          # piston (reciprocating)
+  type_fly: ["PERS", "INST"] # personal + instructional
+
+# ev_tmzn says "UTC" on ~96% of rows, but that may mean "local time, zone not
+# recorded". auto = compare ev_time with the Z time in the events.metar column
+# and pick whichever reading matches. Or force: utc | local
+ev_time_is: auto
+
+# Whose hours become the pilot features, first match wins
+pilot_roles: ["PLT", "DSTU", "FLTI"]
+
+case:                        # ANY match -> weather/wind accident
+  occurrence_patterns:       # Events_Sequence.occurrence_description
+    - "VFR encounter with IMC"
+    - "encounter with weather"
+    - "Windshear or thunderstorm"
+    - "Turbulence encounter"
+  finding_patterns:          # Findings.finding_description
+    - "Conditions/weather/phenomena-Wind-"
+    - "Conditions/weather/phenomena-Ceiling/visibility/precip"
+    - "Conditions/weather/phenomena-Turbulence"
+    - "Conditions/weather/phenomena-Convective weather"
+    - "Conditions/weather/phenomena-.*Icing conditions"
+    - "Conditions/weather/phenomena-Temp/humidity/pressure-High density altitude"
+    - "Crosswind correction"
+    - "Weather planning"
+    - "Weather evaluation"
+  finding_cause_factors: ["C", "F"]   # finding must be a cause or a factor
+  # A findings-based case must ALSO mention weather in the NTSB probable cause
+  # (narr_cause). Sequence-based cases (VFR encounter with IMC) don't need it.
+  narrative_required: true
+  narrative_patterns:
+    - "wind"                  # wind, crosswind, tailwind, gusting wind, downdraft via below
+    - "gust"
+    - "downdraft"
+    - "turbulence"
+    - "instrument meteorological"
+    - "\\bIMC\\b"
+    - "visual flight rules (flight|conditions)"
+    - "marginal visual"
+    - "cloud"
+    - "visibility"
+    - "ceiling"
+    - "fog"
+    - "thunderstorm"
+    - "icing"
+    - "snow|rain|precipitation"
+    - "density altitude"
+    - "weather"
+  not_case_patterns:         # weather-section findings that are NOT what the app predicts
+    - "Conducive to carburetor icing"
+    - "Light condition"
+
+control:                     # ANY cause match AND no exclude match -> mechanical
+  finding_patterns:
+    - "^Aircraft-Aircraft power plant"
+    - "^Aircraft-Aircraft systems"
+    - "^Aircraft-Aircraft structures"
+    - "^Aircraft-Aircraft propeller"
+  finding_cause_factors: ["C"]
+  exclude_patterns:          # never a control if ANY finding matches
+    - "Conditions/weather/phenomena"
+    - "Fluids-Fuel"
+    - "Fuel planning"
+    - "carburetor icing"
+  exclude_pilot_cause:       # never a control if the PILOT is a cause ('C')
+    - "Personnel issues-.*-(Pilot|Student/instructed pilot|Instructor/check pilot)(\\s*-\\s*[CF])?\\s*$"
+  narrative_exclude:        # pilot handling errors that NTSB files under aircraft systems
+    - "brak(e|es|ing) (usage|application|use)"
+    - "(over ?application|excessive use|improper use|incorrect use) of (the )?brakes?"
+    - "flap configuration"
+    - "(deployment|extension|retraction) of the (main )?landing gear"
+    - "failure to extend the landing gear"
+    - "pilots?['’]s? loss of (airplane )?control"
+  exclude_defining_events:   # pilot-error event types NTSB files under aircraft systems
+    - "Fuel starvation"
+    - "Fuel exhaustion"
+    - "Landing gear not configured"
+    - "Nose over"
+
+# A row that matches BOTH a weather finding and a mechanical cause (e.g. engine
+# part failed after turbulence) is dropped, unless the sequence says VFR into IMC.
+drop_if_both: true

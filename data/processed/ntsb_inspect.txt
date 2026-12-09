@@ -1,0 +1,172 @@
+=== columns ===
+events (31,453): ev_id, ntsb_no, ev_type, ev_date, ev_dow, ev_time, ev_tmzn, ev_city, ev_state, ev_country, ev_site_zipcode, ev_year, ev_month, mid_air, on_ground_collision, latitude, longitude, latlong_acq, apt_name, ev_nr_apt_id, ev_nr_apt_loc, apt_dist, apt_dir, apt_elev, wx_brief_comp, wx_src_iic, wx_obs_time, wx_obs_dir, wx_obs_fac_id, wx_obs_elev, wx_obs_dist, wx_obs_tmzn, light_cond, sky_cond_nonceil, sky_nonceil_ht, sky_ceil_ht, sky_cond_ceil, vis_rvr, vis_rvv, vis_sm, wx_temp, wx_dew_pt, wind_dir_deg, wind_dir_ind, wind_vel_kts, wind_vel_ind, gust_ind, gust_kts, altimeter, wx_dens_alt, wx_int_precip, metar, ev_highest_injury, inj_f_grnd, inj_m_grnd, inj_s_grnd, inj_tot_f, inj_tot_m, inj_tot_n, inj_tot_s, inj_tot_t, invest_agy, ntsb_docket, ntsb_notf_from, ntsb_notf_date, ntsb_notf_tm, fiche_number, lchg_date, lchg_userid, wx_cond_basic, faa_dist_office, dec_latitude, dec_longitude
+aircraft (32,010): ev_id, aircraft_key, regis_no, ntsb_no, acft_missing, far_part, flt_plan_filed, flight_plan_activated, damage, acft_fire, acft_expl, acft_make, acft_model, acft_series, acft_serial_no, cert_max_gr_wt, acft_category, acft_reg_cls, homebuilt, fc_seats, cc_seats, pax_seats, total_seats, num_eng, fixed_retractable, type_last_insp, date_last_insp, afm_hrs_last_insp, afm_hrs, elt_install, elt_oper, elt_aided_loc_ev, elt_type, owner_acft, owner_street, owner_city, owner_state, owner_country, owner_zip, oper_individual_name, oper_name, oper_same, oper_dba, oper_addr_same, oper_street, oper_city, oper_state, oper_country, oper_zip, oper_code, certs_held, oprtng_cert, oper_cert, oper_cert_num, oper_sched, oper_dom_int, oper_pax_cargo, type_fly, second_pilot, dprt_pt_same_ev, dprt_apt_id, dprt_city, dprt_state, dprt_country, dprt_time, dprt_timezn, dest_same_local, dest_apt_id, dest_city, dest_state, dest_country, phase_flt_spec, report_to_icao, evacuation, lchg_date, lchg_userid, afm_hrs_since, rwy_num, rwy_len, rwy_width, site_seeing, air_medical, med_type_flight, acft_year, fuel_on_board, commercial_space_flight, unmanned, ifr_equipped_cert, elt_mounted_aircraft, elt_connected_antenna, elt_manufacturer, elt_model, elt_reason_other
+engines (28,825): ev_id, aircraft_key, eng_no, eng_type, eng_mfgr, eng_model, power_units, hp_or_lbs, lchg_userid, lchg_date, carb_fuel_injection, propeller_type, propeller_make, propeller_model, eng_time_total, eng_time_last_insp, eng_time_overhaul
+findings (73,371): ev_id, aircraft_key, finding_no, finding_code, finding_description, category_no, subcategory_no, section_no, subsection_no, modifier_no, cause_factor, lchg_date, lchg_userid, cm_inpc
+events_sequence (66,990): ev_id, aircraft_key, occurrence_no, occurrence_code, occurrence_description, phase_no, eventsoe_no, defining_ev, lchg_date, lchg_userid
+ct_seqevt (2,224): code, meaning
+flight_crew (32,817): ev_id, aircraft_key, crew_no, crew_category, crew_age, crew_sex, crew_city, crew_res_state, crew_res_country, med_certf, med_crtf_vldty, date_lst_med, crew_rat_endorse, crew_inj_level, seatbelts_used, shldr_harn_used, crew_tox_perf, seat_occ_pic, pc_profession, bfr, bfr_date, ft_as_of, lchg_date, lchg_userid, seat_occ_row, infl_rest_inst, infl_rest_depl, child_restraint, med_crtf_limit, mr_faa_med_certf, pilot_flying, available_restraint, restraint_used
+flight_time (415,295): ev_id, aircraft_key, crew_no, flight_type, flight_craft, flight_hours, lchg_date, lchg_userid
+dt_flight_crew (180,247): ev_id, aircraft_key, crew_no, col_name, code, lchg_date, lchg_userid
+narratives (28,671): ev_id, aircraft_key, narr_accp, narr_accf, narr_cause, narr_inc, lchg_date, lchg_userid
+
+=== cohort filter values ===
+   ev_country: USA (25510) | BR (511) | AU (387) | GB (364) | MX (298) | CA (295) | CO (204) | DE (203) | FR (202) | ES (171) | ZA (144) | JP (137)
+   ev_year: 2008 (1892) | 2011 (1848) | 2012 (1834) | 2010 (1786) | 2009 (1783) | 2022 (1687) | 2018 (1686) | 2024 (1669) | 2016 (1662) | 2023 (1653) | 2021 (1643) | 2017 (1635)
+   wx_cond_basic: VMC (24494) | <NA> (5397) | IMC (1242) | Unk (320)
+   light_cond: DAYL (22914) | <NA> (5726) | NITE (1431) | DUSK (600) | NDRK (472) | DAWN (180) | NR (100) | NBRT (30)
+   ev_tmzn: UTC (30271) | <NA> (1182)
+   far_part: 091 (22540) | NUSN (2524) | NUSC (1657) | 137 (1227) | 121 (986) | 135 (932) | <NA> (710) | UNK (531) | 129 (413) | PUBU (304) | 133 (128) | ARMF (21)
+   acft_category: AIR (27021) | HELI (3372) | GLI (455) | <NA> (416) | BALL (207) | WSFT (189) | GYRO (177) | PPAR (107) | ULTR (32) | UNK (22) | PLFT (10) | RCKT (1)
+   type_fly: PERS (16591) | <NA> (6486) | INST (3649) | AAPL (1303) | BUS (719) | POSI (576) | OWRK (427) | UNK (403) | AOBV (364) | FLTS (361) | FERY (143) | SKYD (134)
+   report_status: (column not found)
+   phase_flt_spec: <NA> (32010)
+   eng_type: REC (22143) | TF (2469) | TP (1916) | TS (1481) | TJ (299) | <NA> (263) | ELEC (131) | NONE (41) | GTFN (39) | UNK (37) | LR (5) | HR (1)
+
+=== event sequence meanings (weather-looking) ===
+   240: IN FLIGHT ENCOUNTER WITH WEATHER
+   330: ON GROUND/WATER ENCOUNTER WITH WEATHER
+   410: VORTEX TURBULENCE ENCOUNTERED
+   561: APPROACH - VFR PATTERN - DOWNWIND
+   1122: DIRTY(FOGGY)
+   1198: ROTTED/WEATHERED
+   2202: CARBURETOR ICING CONDITIONS
+   2203: CROSSWIND
+   2204: CLOUDS
+   2206: FOG
+   2210: HIGH WIND
+   2213: ICING CONDITIONS
+   2214: LOW CEILING
+   2222: TAILWIND
+   2224: TURBULENCE
+   2225: TURBULENCE,CLEAR AIR
+   2226: TURBULENCE IN CLOUDS
+   2227: TURBULENCE(THUNDERSTORMS)
+   2228: THUNDERSTORM
+   2231: WINDSHEAR
+   2232: UNFAVORABLE WIND
+   2233: ICE FOG
+   2241: THUNDERSTORM,LEVEL I
+   2242: THUNDERSTORM,LEVEL II
+   2243: THUNDERSTORM,LEVEL III
+   2244: THUNDERSTORM,OUTFLOW
+   2245: DUST DEVIL/WHIRLWIND
+   2249: SUDDEN WINDSHIFT
+   2253: TURBULENCE,TERRAIN INDUCED
+   2254: VARIABLE WIND
+   2256: TURBULENCE,CONVECTION INDUCED
+   2537: WIND SOCK/INDICATOR
+   10600: WINDOW
+   10601: WINDOW,FLIGHT COMPARTMENT WINDOW/WINDSHIELD
+   10602: WINDOW,CABIN
+   10603: WINDOW,DOOR
+   10604: WINDOW,INSPECTION/OBSERVATION
+   10605: WINDOW,CANOPY
+   10606: WINDOW,EMERGENCY EXIT
+   12216: FLIGHT/NAV INSTRUMENTS,WEATHER RADAR SYSTEM
+   12303: ANTI-ICE/DEICE SYSTEM,WINDSHIELD
+   17311: AIRCRAFT PERFORMANCE,CROSSWIND CAPABILITY
+   18108: RADAR,WEATHER (ATC/GROUND FACILITY)
+   18405: METEOROLOGICAL SERVICES,SCHED WEATHER BROADCAST
+   19012: AIRPORT FACILITIES,WIND DIRECTION INDICATOR
+   20000: WEATHER CONDITION
+   23101: WEATHER RADAR
+   24011: WIND INFORMATION
+   24015: VFR FLIGHT INTO IMC
+   24022: WEATHER EVALUATION
+   24023: FLIGHT INTO KNOWN ADVERSE WEATHER
+   24026: COMPENSATION FOR WIND CONDITIONS
+   24036: FLIGHT INTO ADVERSE WEATHER
+   24401: WEATHER FORECAST
+   24402: WEATHER OBSERVATION
+   24403: HAZARDOUS WEATHER ADVISORY
+   24404: UPDATING OF RECORDED WEATHER INFORMATION
+   24407: IN-FLIGHT WEATHER ADVISORIES
+   24408: WEATHER SERVICE
+   24579: CROSSWIND COMPONENT
+   24620: IN FLIGHT WEATHER AVOIDANCE ASSISTANCE
+   24715: WAKE TURBULENCE
+
+=== finding descriptions: top 40 overall ===
+   ( 7953) Personnel issues-Task performance-Use of equip/info-Aircraft control-Pilot
+   ( 3618) Aircraft-Aircraft oper/perf/capability-Performance/control parameters-Directional control-Not attained/maintained
+   ( 2735) Personnel issues-Action/decision-Info processing/decision-Decision making/judgment-Pilot
+   ( 2153) Not determined-Not determined-(general)-(general)-Unknown/Not determined
+   ( 1525) Aircraft-Aircraft oper/perf/capability-Performance/control parameters-Airspeed-Not attained/maintained
+   ( 1146) Personnel issues-Task performance-Use of equip/info-Use of equip/system-Pilot
+   ( 1082) Aircraft-Aircraft oper/perf/capability-Performance/control parameters-Altitude-Not attained/maintained
+   ( 1048) Aircraft-Aircraft oper/perf/capability-Performance/control parameters-(general)-Not attained/maintained
+   ( 1006) Personnel issues-Action/decision-Action-Incorrect action performance-Pilot
+   (  872) Aircraft-Aircraft oper/perf/capability-Performance/control parameters-Landing flare-Not attained/maintained
+   (  814) Aircraft-Fluids/misc hardware-Fluids-Fuel-Fluid level
+   (  755) Personnel issues-Task performance-Use of equip/info-Aircraft control-Student/instructed pilot
+   (  734) Personnel issues-Psychological-Attention/monitoring-Monitoring environment-Pilot
+   (  707) Aircraft-Aircraft oper/perf/capability-Performance/control parameters-Descent/approach/glide path-Not attained/maintained
+   (  679) Personnel issues-Task performance-Planning/preparation-Fuel planning-Pilot
+   (  641) Aircraft-Fluids/misc hardware-Fluids-Fuel-Fluid management
+   (  545) Personnel issues-Action/decision-Action-Lack of action-Pilot
+   (  519) Environmental issues-Conditions/weather/phenomena-Wind-Gusts-Effect on operation
+   (  511) Aircraft-Aircraft oper/perf/capability-Performance/control parameters-Angle of attack-Not attained/maintained
+   (  498) Personnel issues-Task performance-Inspection-Preflight inspection-Pilot
+   (  478) Personnel issues-Action/decision-Action-Delayed action-Instructor/check pilot
+   (  465) Aircraft-Aircraft oper/perf/capability-Performance/control parameters-Angle of attack-Capability exceeded
+   (  444) Environmental issues-Conditions/weather/phenomena-Wind-Crosswind-Effect on operation
+   (  440) Environmental issues-Physical environment-Object/animal/substance-Tree(s)-Contributed to outcome
+   (  434) Personnel issues-Action/decision-Info processing/decision-Identification/recognition-Pilot
+   (  371) Aircraft-Aircraft oper/perf/capability-Performance/control parameters-Landing flare-Incorrect use/operation
+   (  368) Personnel issues-Action/decision-Action-Delayed action-Pilot
+   (  357) Personnel issues-Action/decision-Action-Forgotten action/omission-Pilot
+   (  350) Aircraft-Aircraft oper/perf/capability-Performance/control parameters-Pitch control-Not attained/maintained
+   (  309) Personnel issues-Task performance-Use of equip/info-Aircraft control-Instructor/check pilot
+   (  305) Aircraft-Aircraft oper/perf/capability-Performance/control parameters-Lateral/bank control-Not attained/maintained
+   (  304) Personnel issues-Action/decision-Action-Incorrect action selection-Pilot
+   (  277) Aircraft-Aircraft oper/perf/capability-Performance/control parameters-Directional control-Attain/maintain not possible
+   (  276) Personnel issues-Task performance-Use of equip/info-Use of checklist-Pilot
+   (  266) Environmental issues-Conditions/weather/phenomena-Wind-Tailwind-Effect on operation
+   (  255) Personnel issues-Psychological-Perception/orientation/illusion-Spatial disorientation-Pilot
+   (  249) Personnel issues-Psychological-Attention/monitoring-Monitoring other aircraft-Pilot
+   (  241) Personnel issues-Task performance-Maintenance-Installation-Maintenance personnel
+   (  237) Personnel issues-Psychological-Attention/monitoring-Task monitoring/vigilance-Pilot
+   (  237) Environmental issues-Conditions/weather/phenomena-Temp/humidity/pressure-Conducive to carburetor icing-Effect on equipment
+
+=== finding descriptions mentioning weather ===
+   (  386) Environmental issues-Conditions/weather/phenomena-Wind-Gusts-Effect on operation
+   (  353) Environmental issues-Conditions/weather/phenomena-Wind-Crosswind-Effect on operation
+   (  194) Environmental issues-Conditions/weather/phenomena-Wind-Tailwind-Effect on operation
+   (  129) Aircraft-Aircraft oper/perf/capability-Performance/control parameters-Crosswind correction-Not attained/maintained - C
+   (  123) Environmental issues-Conditions/weather/phenomena-Temp/humidity/pressure-Conducive to carburetor icing-Effect on equipment - C
+   (  120) Environmental issues-Conditions/weather/phenomena-Wind-Gusts-Effect on operation - C
+   (  106) Environmental issues-Conditions/weather/phenomena-Temp/humidity/pressure-Conducive to carburetor icing-Effect on equipment
+   (   97) Environmental issues-Conditions/weather/phenomena-Wind-Crosswind-Response/compensation - C
+   (   92) Environmental issues-Conditions/weather/phenomena-Wind-Gusts-Response/compensation
+   (   86) Environmental issues-Conditions/weather/phenomena-Wind-Gusts-Contributed to outcome
+   (   84) Environmental issues-Conditions/weather/phenomena-Wind-Crosswind-Response/compensation
+   (   81) Environmental issues-Conditions/weather/phenomena-Light condition-Dark-Effect on personnel
+   (   77) Environmental issues-Conditions/weather/phenomena-Wind-Crosswind-Effect on operation - C
+   (   77) Environmental issues-Conditions/weather/phenomena-Light condition-Dark-Effect on operation
+   (   69) Environmental issues-Conditions/weather/phenomena-Wind-Gusts-Effect on equipment
+   (   68) Environmental issues-Conditions/weather/phenomena-Wind-Gusts-Response/compensation - C
+   (   62) Personnel issues-Task performance-Planning/preparation-Weather planning-Pilot - C
+   (   62) Environmental issues-Conditions/weather/phenomena-Wind-Gusts-Ability to respond/compensate
+   (   61) Environmental issues-Conditions/weather/phenomena-Wind-Tailwind-Effect on operation - C
+   (   61) Environmental issues-Conditions/weather/phenomena-Temp/humidity/pressure-High density altitude-Effect on operation
+   (   58) Environmental issues-Conditions/weather/phenomena-Wind-Crosswind-Ability to respond/compensate
+   (   56) Environmental issues-Conditions/weather/phenomena-Wind-Gusts-Effect on operation 
+   (   54) Environmental issues-Conditions/weather/phenomena-Ceiling/visibility/precip-Below VFR minima-Decision related to condition - C
+   (   54) Environmental issues-Conditions/weather/phenomena-Wind-Downdraft-Effect on operation
+   (   54) Environmental issues-Conditions/weather/phenomena-Wind-Gusts-Contributed to outcome 
+   (   49) Environmental issues-Conditions/weather/phenomena-Wind-Tailwind-Effect on equipment
+   (   49) Environmental issues-Conditions/weather/phenomena-Turbulence-Convective turbulence-Effect on personnel
+   (   48) Environmental issues-Conditions/weather/phenomena-Turbulence-Convective turbulence-Effect on personnel - C
+   (   48) Environmental issues-Conditions/weather/phenomena-Wind-Crosswind-Contributed to outcome
+   (   47) Environmental issues-Conditions/weather/phenomena-Wind-Tailwind-Contributed to outcome
+   cause_factor: C (37763) | <NA> (21537) |  (8314) | F (5757)
+
+=== pilot tables ===
+   crew_category: PLT (23368) | PASS (2629) | DSTU (2199) | FLTI (2051) | CPLT (1190) | PRPS (506) | <NA> (298) | OTHR (251) | CABN (208) | KPLT (102) | FENG (15)
+   flight_type: TOTL (126667) | PIC (78173) | L90D (70455) | L30D (64828) | L24H (46931) | INST (26240) | IRCV (2001)
+   flight_craft: ALL (102459) | MAKE (90991) | SENG (68392) | NGHT (38074) | MENG (29408) | SIMU (27333) | ACTU (27318) | ROTO (16102) | GLDR (8847) | LTA (6371)
+   aircraft_key: 1 (177528) | 2 (2676) | 3 (22) | 5 (14) | 4 (7)
+   crew_no: 1 (152081) | 2 (27449) | 3 (564) | 4 (98) | 5 (32) | 6 (17) | 7 (6)
+   col_name: crew_rat_airpln (43772) | crew_cert_code (39592) | crew_rat_roto0 (22796) | crew_rat_instruct0 (20832) | crew_rat_instrum (17499) | crew_rat_instruct (16516) | crew_rat_instrum0 (12403) | crew_rat_roto (6165) | crew_cert_code0 (672)
+   code: NONE (61057) | SEL (23893) | APLN (15383) | PRI (12035) | COMM (11661) | MEL (11207) | HELI (7344) | ASE (6307) | CFI (5957) | ATP (5595) | IAIR (3999) | SES (3829) | AME (3566) | STU (2268) | GLI (1935) | SPRT (834) | FE (781) | IHEL (706) | MES (489) | BALL (290) | MIL (255) | GYRO (245) | FORN (164) | SUAS (139) | RMPT (128)

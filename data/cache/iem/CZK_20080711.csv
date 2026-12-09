@@ -1,0 +1,3 @@
+station,valid,tmpf,dwpf,relh,drct,sknt,p01i,alti,mslp,vsby,gust,skyc1,skyc2,skyc3,skyc4,skyl1,skyl2,skyl3,skyl4,wxcodes,ice_accretion_1hr,ice_accretion_3hr,ice_accretion_6hr,peak_wind_gust,peak_wind_drct,peak_wind_time,feel,metar,snowdepth
+CZK,2008-07-11 15:45,66.20,37.40,34.51,70.00,10.00,0.00,,1022.60,10.00,20.00,CLR,,,,,,,,,,,,,,,66.20,KCZK 111545Z 07010G20KT 10SM SKC 19/03 RMK SLP226 NO SPECI CLD HGT AND VIS VISUALLY ESTMD,
+CZK,2008-07-11 20:45,80.60,39.20,22.81,90.00,15.00,0.00,,1020.40,10.00,,CLR,,,,,,,,,,,,,,,79.10,KCZK 112045Z 09015KT 10SM SKC 27/04 RMK SLP204 NO SPECI CLD HGT AND VIS VISUALLY ESTMD,

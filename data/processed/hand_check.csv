@@ -1,0 +1,65 @@
+ev_id,label,defining_event,wx_cond_basic,narr_cause,correct_Y_N
+20230514162754,case,Landing-landing roll Loss of control on ground,VMC,The pilot’s failure to maintain directional control during the landing roll in gusting crosswind conditions.,Y
+20240821194976,case,Landing-landing roll Loss of control on ground,VMC,"The pilot’s failure to maintain directional control of the airplane while landing in a crosswind, which resulted in a ground loop and subsequent landing gear collapse.",Y
+20240701194596,case,Landing-landing roll Loss of control on ground,VMC,"The pilot’s failure to maintain directional control during the landing roll, with gusty tailwind.",Y
+20250414200011,case,Landing-landing roll Loss of control on ground,VMC,The pilot’s failure to maintain directional control while landing in shifting wind conditions.,Y
+20230906193016,case,Landing-landing roll Loss of control on ground,VMC,The pilot’s failure to maintain directional control during a landing with a left crosswind.,Y
+20240102193586,case,Landing-aborted after touchdown Loss of control on ground,VMC,The pilot’s failure to maintain directional control during the go-around with a crosswind.,Y
+20210510103057,case,Takeoff Loss of control on ground,VMC,"The pilot’s failure to maintain directional control during takeoff in a gusty crosswind condition. 
+",Y
+20230707192556,case,Approach VFR encounter with IMC,IMC,"The pilot’s visual flight rules flight into instrument meteorological conditions, which resulted in a loss of control during the approach to the destination airport and subsequent impact with terrain.",Y
+20220307104728,case,Takeoff Collision during takeoff/land,VMC,"The airplane’s inability to climb during takeoff due to a degradation of engine performance due to high density altitude. Contributing to the accident was the pilot’s decision to continue the takeoff. 
+",Y
+20230822192924,case,Maneuvering-low-alt flying Low altitude operation/event,VMC,"The pilot's inability to maintain altitude after encountering a downdraft, which resulted in collision with terrain.",Y
+20210602103194,case,Takeoff Loss of control in flight,VMC,"The pilot’s inability to maintain airplane control during takeoff when the airplane encountered a tailwind and gusting winds which resulted in an aborted takeoff and forced landing to rough terrain. 
+",Y
+20210312102752,case,Landing Loss of control on ground,VMC,"The pilot’s failure to maintain directional control during landing with a crosswind.
+
+
+",Y
+20230522192219,case,Takeoff Loss of control on ground,VMC,The pilot’s loss of directional control during takeoff roll in gusting wind conditions.,Y
+20211103104202,case,Landing-flare/touchdown Runway excursion,VMC,"The pilot’s improper landing flare in a tailwind, which resulted in a hard landing and subsequent impact with terrain.   
+",Y
+20250616200325,case,Takeoff Ground collision,VMC,The pilot’s failure to maintain directional control during a takeoff roll in quartering tailwind conditions.,Y
+20230113106575,case,Enroute VFR encounter with IMC,IMC,"The pilot’s decision to initiate a visual flight rules flight into night instrument meteorological conditions, resulting in a loss of control in-flight due to spatial disorientation. Contributing to the accident was the pilot’s lack of qualifications and experience in night instrument meteorological conditions.",Y
+20240925195196,case,Landing-landing roll Loss of control on ground,VMC,The pilot's failure to maintain directional control during the landing roll with a direct crosswind.,Y
+20231231193580,case,Enroute-cruise VFR encounter with IMC,Unk,"The pilot’s decision to continue visual flight into deteriorating visibility conditions at night, which resulted in spatial disorientation and subsequent descent that continued to ground contact.",Y
+20220627105368,case,Takeoff Dragged wing/rotor/float/other,VMC,"The pilot’s failure to maintain lateral control of the airplane during takeoff in gusting wind.
+",Y
+20240610194420,case,Landing-landing roll Runway excursion,VMC,"The pilot’s failure to maintain directional control after landing in gusting wind conditions which resulted in a runway excursion and the airplane nosing over. Contributing was the pilot’s decision to conduct the flight in very strong, gusting wind conditions.",Y
+20210616103274,case,Landing-landing roll Loss of control on ground,VMC,"The pilot's failure to maintain directional control during a crosswind landing, which resulted in a runway excursion.
+",Y
+20210526103150,case,Landing-landing roll Loss of control on ground,VMC,"The pilot's failure to maintain directional control after an encounter with a windshear during the landing roll, which resulted in a runway excursion.
+",Y
+20211101104188,case,Enroute VFR encounter with IMC,Unk,"The pilot’s decision to continue the flight into instrument and icing conditions, which resulted in loss of control and impact with terrain. Contributing to the accident was the pilot’s failure to obtain a timely weather briefing.",Y
+20250403199956,case,Landing-flare/touchdown Loss of control on ground,VMC,The pilot’s failure to maintain directional control while landing with a crosswind.,Y
+20210424102973,case,Enroute-climb to cruise Structural icing,IMC,"The pilot’s improper decision to continue flight in an area of moderate-to-heavy icing conditions, which resulted in exceedance of the airplane’s anti-icing system capabilities, a degradation of aircraft performance, and subsequent aerodynamic stall. 
+
+",Y
+20230602192294,control,Enroute Unknown or undetermined,VMC,A partial loss of engine power for undetermined reasons.,Y
+20231227193573,control,Enroute Loss of engine power (total),VMC,"Improper spacing of the magneto’s breaker point contact assemblies, which led to a loss of engine ignition during cruise flight and resulted in a total loss of engine power.",Y
+20230831192973,control,Approach-VFR pattern final Sys/Comp malf/fail (non-power),VMC,"The airplane manufacturer’s routing of the fuel pump wiring next to the engine’s turbocharger and exhaust, which thermally damaged the wiring and resulted in a malfunction of the fuel delivery system and a total loss of engine power.",Y
+20230817192891,control,Enroute-cruise Flight control sys malf/fail,VMC,"The separation of the stabilator actuator from the stabilator tab, which resulted in pitch control surface flutter and structural damage.",Y
+20230703192499,control,Landing-landing roll Sys/Comp malf/fail (non-power),VMC,A loss of control during the landing roll due to a brake failure for reasons that could not be determined based on available evidence.,Y
+20210303102703,control,Enroute-cruise Loss of engine power (total),VMC,"A total loss of engine power during cruise flight due to a fatigue crack in the No. 3 cylinder connecting rod shaft resulting from either preignition or detonation, which resulted in a forced landing and impact with terrain.  
+",Y
+20230605192310,control,Enroute Powerplant sys/comp malf/fail,VMC,The total loss of engine power due to the fatigue failure of the crankshaft accessory drive gear.,Y
+20230504107813,control,Maneuvering Flight control sys malf/fail,VMC,"The stabilator trim rod assembly separated from the stabilator link assembly due to a missing connecting bolt, which resulted in the pilot’s inability to maintain pitch control of the airplane.",Y
+20231113193370,control,Initial climb Unknown or undetermined,VMC,A partial loss of engine power during initial climb after takeoff for undetermined reasons.,Y
+20240612194446,control,Initial climb Powerplant sys/comp malf/fail,VMC,"The fuel pump manufacturer’s improper torquing of screws on the engine-driven fuel pump, which resulted in a disruption in the fuel system and a loss of engine power on initial climb.",Y
+20210825103752,control,Initial climb Unknown or undetermined,VMC,"The partial loss of engine power for reasons that could not be determined, which resulted in a forced landing on an interstate highway and subsequent collision with vehicles.",Y
+20230627192468,control,Enroute Loss of engine power (total),VMC,"The failure of the left engine starter adapter gear, which resulted in catastrophic damage to other engine components, and the subsequent loss of engine power.",Y
+20251223202202,control,Taxi-to runway Ground collision,VMC,"A loss of brake effectiveness during taxi, which resulted in a collision with another airplane.",Y
+20210715103485,control,Initial climb Loss of engine power (total),VMC,A total loss of engine power during the initial climb for reasons that could not be determined based on the available evidence.,Y
+20220124104548,control,Maneuvering Loss of engine power (partial),VMC,The failure of a bolt in the engine valve system which resulted in malfunction of the engine exhaust valve system and a partial loss of engine power. The rough terrain encountered during the forced landing contributed to the outcome.,Y
+20220118104535,control,Landing Sys/Comp malf/fail (non-power),VMC,Failure of the landing gear to properly extend before landing for reasons that could not be determined.,Y
+20210316102766,control,Enroute-cruise Part(s) separation from AC,VMC,"Maintenance personnel’s failure to properly inspect and maintain the airplane’s engine cowling latches, which resulted in the in-flight separation of the engine cowling and a subsequent forced landing.",Y
+20240715194703,control,Enroute Loss of engine power (total),VMC,"Maintenance personnel’s improper installation of the No. 2 cylinder exhaust valve, which allowed the valve to drop into the cylinder and resulted in a total loss of engine power.",Y
+20230504107811,control,Approach-VFR pattern final Flight control sys malf/fail,VMC,"The installation of an unapproved rudder control cable, which resulted in a fatigue failure and subsequent loss of rudder control during cruise flight. Contributing to the accident was the mechanic’s inadequate inspection of the rudder control system.",Y
+20220912105901,control,Initial climb Loss of engine power (partial),VMC,The partial loss of engine power due to excessive carbon deposits that resulted in one or more stuck exhaust valves.,Y
+20210524103136,control,Enroute Flight instrument malf/fail,IMC,"An inflight instrument malfunction for reasons that could not be determined based on available information, which led to the pilot’s decision to activate the airframe parachute system. 
+",Y
+20240924195170,control,Initial climb Loss of engine power (partial),VMC,"Improper manufacture of a cylinder exhaust valve guide by the engine manufacturer, which resulted in a stuck exhaust valve and a partial loss of engine power during initial climb.",Y
+20240205193744,control,Unknown Unknown or undetermined,VMC,A loss of engine power after takeoff for undetermined reasons.,Y
+20221213106447,control,Enroute Loss of engine power (total),VMC,A total loss of engine power due to oil starvation as a result of engine operation with low oil pressure. Contributing to the accident was the failure of two separate maintenance facilities to comply with guidance from the engine manufacturer to disassemble and inspect the engine following prolonged operation with actual oil pressure values well below the lowest specified limit.,Y
+20230609192341,control,Landing Fuel contamination,VMC,A total loss of engine power due to fuel contamination as a result of the inadequate removal of fuel system corrosion during previous maintenance.,Y

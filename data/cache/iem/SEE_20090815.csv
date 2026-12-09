@@ -1,0 +1,8 @@
+station,valid,tmpf,dwpf,relh,drct,sknt,p01i,alti,mslp,vsby,gust,skyc1,skyc2,skyc3,skyc4,skyl1,skyl2,skyl3,skyl4,wxcodes,ice_accretion_1hr,ice_accretion_3hr,ice_accretion_6hr,peak_wind_gust,peak_wind_drct,peak_wind_time,feel,metar,snowdepth
+SEE,2009-08-15 00:47,,,,220.00,9.00,,29.95,,15.00,,CLR,   ,   ,   ,,,,,,,,,,,,,KSEE 150047Z 22009KT 15SM SKC A2995 RMK HZ ALQDS,
+SEE,2009-08-15 01:47,,,,230.00,7.00,,29.95,,20.00,,CLR,   ,   ,   ,,,,,,,,,,,,,KSEE 150147Z 23007KT 20SM SKC A2995,
+SEE,2009-08-15 03:47,,,,270.00,6.00,,29.97,,7.00,,FEW,   ,   ,   ,10000.00,,,,,,,,,,,,KSEE 150347Z 27006KT 7SM FEW100 A2997 RMK LAST,
+SEE,2009-08-15 17:47,,,,0.00,0.00,,29.97,,15.00,,CLR,   ,   ,   ,,,,,,,,,,,,,KSEE 151747Z 00000KT 15SM SKC A2997 RMK HZ ALQDS,
+SEE,2009-08-15 18:47,,,,,5.00,,29.96,,15.00,,CLR,   ,   ,   ,,,,,,,,,,,,,KSEE 151847Z VRB05KT 15SM SKC A2996 RMK HZ ALQDS,
+SEE,2009-08-15 20:47,,,,230.00,8.00,,29.94,,15.00,,CLR,   ,   ,   ,,,,,,,,,,,,,KSEE 152047Z 23008KT 15SM SKC A2994,
+SEE,2009-08-15 23:47,,,,220.00,7.00,,29.92,,17.00,,CLR,   ,   ,   ,,,,,,,,,,,,,KSEE 152347Z 22007KT 17SM SKC A2992,

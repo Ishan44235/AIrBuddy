@@ -1,0 +1,126 @@
+"""Download the raw data and export the NTSB database to Parquet (Windows-friendly).
+
+  1. NTSB avall.zip (accidents 2008 -> now, MS Access .mdb)
+  2. Export every NTSB table to data/processed/ntsb/<table>.parquet
+  3. OurAirports airports.csv + runways.csv (field elevation, runway headings)
+
+Run from the project root:   python scripts/get_data.py
+
+Reading the .mdb on Windows -- the script tries two ways, in order:
+  A. pyodbc + Microsoft Access Database Engine (fast, recommended)
+       python -m pip install pyodbc
+       Install "Microsoft Access Database Engine 2016 Redistributable", the x64
+       version (your Python is 64-bit). Check with:
+       python -c "import pyodbc; print([d for d in pyodbc.drivers() if 'Access' in d])"
+  B. access-parser (pure Python, no install, slower on big tables)
+       python -m pip install access-parser
+"""
+import io
+import sys
+import zipfile
+from pathlib import Path
+
+import pandas as pd
+import requests
+
+ROOT = Path(__file__).resolve().parents[1]
+RAW = ROOT / "data" / "raw"
+NTSB_OUT = ROOT / "data" / "processed" / "ntsb"
+AIRPORTS_OUT = ROOT / "data" / "raw" / "ourairports"
+for p in (RAW, NTSB_OUT, AIRPORTS_OUT):
+    p.mkdir(parents=True, exist_ok=True)
+
+NTSB_URL = "https://data.ntsb.gov/avdata/FileDirectory/DownloadFile?fileID=C%3A%5Cavdata%5Cavall.zip"
+OURAIRPORTS = {
+    "airports.csv": "https://davidmegginson.github.io/ourairports-data/airports.csv",
+    "runways.csv": "https://davidmegginson.github.io/ourairports-data/runways.csv",
+}
+# The tables the pipeline uses. Others are exported too if present.
+WANTED = ["events", "aircraft", "engines", "flight_crew", "flight_time",
+          "findings", "events_sequence", "narratives", "occurrences", "injury"]
+HEADERS = {"User-Agent": "PreFlightCopilot/0.1 (Penn State student project)"}
+
+
+def download(url: str, dest: Path) -> Path:
+    if dest.exists():
+        print(f"  have {dest.name} ({dest.stat().st_size / 1e6:.1f} MB), skipping download")
+        return dest
+    print(f"  downloading {dest.name} ...")
+    with requests.get(url, headers=HEADERS, stream=True, timeout=120) as r:
+        r.raise_for_status()
+        with open(dest, "wb") as f:
+            for chunk in r.iter_content(1 << 20):
+                f.write(chunk)
+    print(f"  saved {dest.stat().st_size / 1e6:.1f} MB")
+    return dest
+
+
+def unzip_mdb(zpath: Path) -> Path:
+    with zipfile.ZipFile(zpath) as z:
+        name = next(n for n in z.namelist() if n.lower().endswith(".mdb"))
+        out = RAW / Path(name).name
+        if not out.exists():
+            z.extract(name, RAW)
+            (RAW / name).rename(out) if (RAW / name) != out else None
+    print(f"  database: {out}")
+    return out
+
+
+def export_pyodbc(mdb: Path) -> bool:
+    try:
+        import pyodbc
+    except ImportError:
+        return False
+    drivers = [d for d in pyodbc.drivers() if "Access" in d]
+    if not drivers:
+        print("  pyodbc found, but no Access ODBC driver -> install the Access Database Engine (x64)")
+        return False
+    con = pyodbc.connect(f"DRIVER={{{drivers[0]}}};DBQ={mdb};")
+    tables = [t.table_name for t in con.cursor().tables(tableType="TABLE")]
+    for t in tables:
+        df = pd.read_sql(f"SELECT * FROM [{t}]", con)
+        save(df, t)
+    con.close()
+    return True
+
+
+def export_access_parser(mdb: Path) -> bool:
+    try:
+        from access_parser import AccessParser
+    except ImportError:
+        return False
+    db = AccessParser(str(mdb))
+    tables = [t for t in db.catalog if not t.startswith("MSys")]
+    for t in tables:
+        if t.lower() not in WANTED:
+            continue                         # big + slow in pure Python: only what we need
+        save(pd.DataFrame(db.parse_table(t)), t)
+    return True
+
+
+def save(df: pd.DataFrame, table: str):
+    df.columns = [str(c).strip().lower() for c in df.columns]
+    df = df.astype("string")                 # strings first; cast in SQL later (Step 3)
+    df.to_parquet(NTSB_OUT / f"{table.lower()}.parquet", index=False)
+    print(f"    {table:<18} {len(df):>8,} rows, {df.shape[1]} cols")
+
+
+def main():
+    print("1) NTSB")
+    mdb = unzip_mdb(download(NTSB_URL, RAW / "avall.zip"))
+
+    print("2) Export tables")
+    if not (export_pyodbc(mdb) or export_access_parser(mdb)):
+        sys.exit("No way to read the .mdb. Install pyodbc + Access Database Engine x64, "
+                 "or: python -m pip install access-parser   (see top of this file)")
+
+    print("3) OurAirports")
+    for name, url in OURAIRPORTS.items():
+        download(url, AIRPORTS_OUT / name)
+
+    ev = pd.read_parquet(NTSB_OUT / "events.parquet")
+    print(f"\nDone. events: {len(ev):,} rows. Columns include: {', '.join(ev.columns[:12])} ...")
+
+
+if __name__ == "__main__":
+    main()

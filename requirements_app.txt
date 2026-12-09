@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+httpx
+astral
+pandas
+pyarrow
+numpy
+scikit-learn
+joblib
+xgboost
+torch

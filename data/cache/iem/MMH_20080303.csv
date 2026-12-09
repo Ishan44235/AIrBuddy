@@ -1,0 +1,6 @@
+station,valid,tmpf,dwpf,relh,drct,sknt,p01i,alti,mslp,vsby,gust,skyc1,skyc2,skyc3,skyc4,skyl1,skyl2,skyl3,skyl4,wxcodes,ice_accretion_1hr,ice_accretion_3hr,ice_accretion_6hr,peak_wind_gust,peak_wind_drct,peak_wind_time,feel,metar,snowdepth
+MMH,2008-03-03 18:50,28.40,14.00,54.31,120.00,6.00,,30.38,,10.00,,CLR,   ,   ,   ,,,,,,,,,,,,21.19,KMMH 031850Z 12006KT 10SM CLR M02/M10 A3038,
+MMH,2008-03-03 19:51,33.80,12.20,40.32,0.00,0.00,,30.36,,10.00,,CLR,   ,   ,   ,,,,,,,,,,,,33.80,KMMH 031951Z 00000KT 10SM CLR 01/M11 A3036,
+MMH,2008-03-03 20:52,37.40,17.60,44.25,140.00,3.00,,30.33,,10.00,,CLR,   ,   ,   ,,,,,,,,,,,,34.86,KMMH 032052Z 14003KT 10SM CLR 03/M08 A3033,
+MMH,2008-03-03 22:54,37.40,24.80,60.04,130.00,3.00,,30.30,,10.00,,CLR,   ,   ,   ,,,,,,,,,,,,34.86,KMMH 032254Z 13003KT 10SM CLR 03/M04 A3030,
+MMH,2008-03-03 23:54,37.40,21.20,51.61,140.00,3.00,,30.29,,10.00,,CLR,   ,   ,   ,,,,,,,,,,,,34.86,KMMH 032354Z 14003KT 10SM CLR 03/M06 A3029,

@@ -1,0 +1,6 @@
+station,valid,tmpf,dwpf,relh,drct,sknt,p01i,alti,mslp,vsby,gust,skyc1,skyc2,skyc3,skyc4,skyl1,skyl2,skyl3,skyl4,wxcodes,ice_accretion_1hr,ice_accretion_3hr,ice_accretion_6hr,peak_wind_gust,peak_wind_drct,peak_wind_time,feel,metar,snowdepth
+SEE,2010-06-02 17:40,71.60,51.80,49.64,0.00,0.00,,29.97,,8.00,,SCT,   ,   ,,2500.00,,,,,,,,,,,71.60,KSEE 021740Z 00000KT 8SM SCT025 22/11 A2997 RMK ACFT MSHP,
+SEE,2010-06-02 17:50,71.60,51.80,49.64,0.00,0.00,,29.98,,8.00,,SCT,   ,   ,,2500.00,,,,,,,,,,,71.60,KSEE 021750Z 00000KT 8SM SCT025 22/11 A2998,
+SEE,2010-06-02 18:47,75.20,51.80,43.97,200.00,6.00,,29.96,,9.00,,SCT,   ,   ,,20000.00,,,,,,,,,,,75.20,KSEE 021847Z 20006KT 9SM SCT200 24/11 A2996,
+SEE,2010-06-02 19:47,77.00,53.60,44.25,220.00,8.00,,29.96,,15.00,,FEW,SCT,   ,,3800.00,20000.00,,,,,,,,,,77.00,KSEE 021947Z 22008KT 15SM FEW038 SCT200 25/12 A2996,
+SEE,2010-06-02 20:50,77.00,53.60,44.25,220.00,8.00,,29.95,,15.00,,SCT,   ,   ,,20000.00,,,,,,,,,,,77.00,KSEE 022050Z 22008KT 15SM SCT200 25/12 A2995,

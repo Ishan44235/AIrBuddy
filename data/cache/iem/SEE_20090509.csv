@@ -1,0 +1,7 @@
+station,valid,tmpf,dwpf,relh,drct,sknt,p01i,alti,mslp,vsby,gust,skyc1,skyc2,skyc3,skyc4,skyl1,skyl2,skyl3,skyl4,wxcodes,ice_accretion_1hr,ice_accretion_3hr,ice_accretion_6hr,peak_wind_gust,peak_wind_drct,peak_wind_time,feel,metar,snowdepth
+SEE,2009-05-09 00:47,69.80,53.60,56.38,230.00,6.00,,29.82,,25.00,,CLR,   ,   ,   ,,,,,,,,,,,,69.80,KSEE 090047Z 23006KT 25SM SKC 21/12 A2982,
+SEE,2009-05-09 16:03,60.80,55.40,82.37,290.00,5.00,,29.92,,3.00,,OVC,   ,   ,   ,700.00,,,,BR,,,,,,,60.80,KSEE 091603Z 29005KT 3SM BR OVC007 16/13 A2992,
+SEE,2009-05-09 17:50,69.80,55.40,60.21,,5.00,,29.92,,7.00,,CLR,   ,   ,   ,,,,,,,,,,,,69.80,KSEE 091750Z VRB05KT 7SM SKC 21/13 A2992,
+SEE,2009-05-09 18:47,73.40,55.40,53.29,,5.00,,29.92,,12.00,,CLR,   ,   ,   ,,,,,,,,,,,,73.40,KSEE 091847Z VRB05KT 12SM SKC 23/13 A2992 RMK HZ ALQDS,
+SEE,2009-05-09 19:47,80.60,55.40,41.97,,5.00,,29.89,,12.00,,CLR,   ,   ,   ,,,,,,,,,,,,80.53,KSEE 091947Z VRB05KT 12SM SKC 27/13 A2989,
+SEE,2009-05-09 23:47,71.60,55.40,56.63,270.00,10.00,,29.89,,15.00,,   ,   ,   ,   ,,,,,,,,,,,,71.60,KSEE 092347Z 26010KT 15SM SCT010 22/13 A2989 HZ ALQDS,
