@@ -1,0 +1,5 @@
+data/raw/
+data/cache/
+data/processed/ntsb/narratives.parquet
+__pycache__/
+.env
